@@ -164,6 +164,160 @@ h1 {
     border-color: var(--gold);
 }
 
+.home-page .discover-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 240ms ease, background-color 240ms ease, border-color 240ms ease;
+}
+
+.home-page .discover-button span {
+    position: relative;
+    z-index: 1;
+}
+
+.home-page .discover-button::before,
+.home-page .discover-button::after {
+    position: absolute;
+    inset: -55%;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 50%;
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.35);
+}
+
+.home-page .discover-button:hover,
+.home-page .discover-button:focus-visible {
+    transform: scale(1.05);
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.home-page .discover-button.is-dancing {
+    animation: discover-dance 900ms ease-in-out infinite;
+    transform-origin: center;
+}
+
+.home-page .explore-button.is-flashing {
+    animation: explore-flash 1.6s ease-in-out infinite;
+}
+
+.home-page .discover-button:hover::before,
+.home-page .discover-button:hover::after,
+.home-page .discover-button:focus-visible::before,
+.home-page .discover-button:focus-visible::after {
+    animation: discover-ripple 1.8s ease-out infinite;
+}
+
+.home-page .discover-button:hover::after,
+.home-page .discover-button:focus-visible::after {
+    animation-delay: 900ms;
+}
+
+@keyframes discover-ripple {
+    0% {
+        opacity: 0.55;
+        transform: scale(0.35);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes discover-dance {
+    0%,
+    100% {
+        transform: scale(1.05) rotate(0) translateY(0);
+    }
+
+    20% {
+        transform: scale(1.08) rotate(-7deg) translateY(-3px);
+    }
+
+    40% {
+        transform: scale(1.08) rotate(7deg) translateY(-4px);
+    }
+
+    60% {
+        transform: scale(1.1) rotate(-5deg) translateY(-2px);
+    }
+
+    80% {
+        transform: scale(1.08) rotate(5deg) translateY(-1px);
+    }
+}
+
+@keyframes explore-flash {
+    0%,
+    100% {
+        color: #c62828;
+        background-color: var(--cream);
+        border-color: #c62828;
+    }
+
+    40%,
+    60% {
+        color: var(--cream);
+        background-color: #c62828;
+        border-color: #c62828;
+    }
+}
+
+@keyframes youtube-button-shake {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-4px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    75% {
+        transform: translateY(4px);
+    }
+}
+
+.youtube-button.is-shaking {
+    animation: youtube-button-shake 600ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .discover-button,
+    .home-page .discover-button:hover,
+    .home-page .discover-button:focus-visible {
+        transform: none;
+        transition: none;
+    }
+
+    .home-page .discover-button.is-dancing {
+        animation: none;
+    }
+
+    .home-page .explore-button.is-flashing {
+        animation: none;
+    }
+
+    .youtube-button.is-shaking {
+        animation: none;
+    }
+
+    .home-page .discover-button:hover::before,
+    .home-page .discover-button:hover::after,
+    .home-page .discover-button:focus-visible::before,
+    .home-page .discover-button:focus-visible::after {
+        animation: none;
+    }
+}
+
 .hero-art {
     position: relative;
     min-height: 420px;
